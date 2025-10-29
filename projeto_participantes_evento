@@ -1,0 +1,55 @@
+participantes = []
+
+def cadastrar_participante():
+    print("\n=== Cadastro de Participante ===")
+    nome = input("Nome completo: ").strip()
+    email = input("E-mail: ").strip()
+    cpf = input("CPF (apenas números): ").strip()
+
+    if not nome or not email or not cpf:
+        print("⚠️ Todos os campos são obrigatórios!")
+        return
+
+    # Verifica se CPF já está cadastrado
+    for p in participantes:
+        if p["cpf"] == cpf:
+            print("⚠️ Este CPF já está cadastrado!")
+            return
+
+    participante = {"nome": nome, "email": email, "cpf": cpf}
+    participantes.append(participante)
+    print(f"✅ Participante {nome} cadastrado com sucesso!")
+
+
+def listar_participantes():
+    print("\n=== Lista de Participantes ===")
+    if not participantes:
+        print("📭 Nenhum participante cadastrado ainda.")
+    else:
+        for i, p in enumerate(participantes, start=1):
+            print(f"{i}. {p['nome']} — {p['email']} — CPF: {p['cpf']}")
+        print(f"\n👥 Total de inscritos: {len(participantes)}")
+
+
+def menu():
+    while True:
+        print("\n=== Sistema de Registro de Participantes ===")
+        print("1. Cadastrar participante")
+        print("2. Listar participantes")
+        print("0. Sair")
+
+        opcao = input("Escolha uma opção: ")
+
+        if opcao == "1":
+            cadastrar_participante()
+        elif opcao == "2":
+            listar_participantes()
+        elif opcao == "0":
+            print(f"\n👋 Encerrando o sistema. Total de inscritos: {len(participantes)}")
+            break
+        else:
+            print("⚠️ Opção inválida! Tente novamente.")
+
+
+if __name__ == "__main__":
+    menu()
